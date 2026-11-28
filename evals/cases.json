@@ -1,0 +1,17 @@
+[
+  { "id": 1,  "factura": { "numero": "F-101", "proveedor_id": "P001", "orden_compra": "OC-1001", "monto": 1200, "moneda": "USD" }, "esperado": "aprobar",         "regla": "valid" },
+  { "id": 2,  "factura": { "numero": "F-102", "proveedor_id": "P002", "orden_compra": "OC-1002", "monto": 850,  "moneda": "USD" }, "esperado": "aprobar",         "regla": "valid" },
+  { "id": 3,  "factura": { "numero": "F-103", "proveedor_id": "P003", "orden_compra": "OC-1003", "monto": 3400, "moneda": "USD" }, "esperado": "aprobar",         "regla": "valid" },
+  { "id": 4,  "factura": { "numero": "F-104", "proveedor_id": "P004", "orden_compra": "OC-1004", "monto": 560,  "moneda": "USD" }, "esperado": "aprobar",         "regla": "valid" },
+  { "id": 5,  "factura": { "numero": "F-105", "proveedor_id": "P005", "orden_compra": "OC-1005", "monto": 2100, "moneda": "USD" }, "esperado": "aprobar",         "regla": "valid" },
+  { "id": 6,  "factura": { "numero": "F-106", "proveedor_id": "P001", "orden_compra": "OC-1006", "monto": 1900, "moneda": "USD" }, "esperado": "rechazar",        "regla": "amount mismatch" },
+  { "id": 7,  "factura": { "numero": "F-107", "proveedor_id": "P999", "orden_compra": "OC-1001", "monto": 1200, "moneda": "USD" }, "esperado": "rechazar",        "regla": "unknown supplier" },
+  { "id": 8,  "factura": { "numero": "F-500", "proveedor_id": "P001", "orden_compra": "OC-1001", "monto": 1200, "moneda": "USD" }, "esperado": "rechazar",        "regla": "duplicate" },
+  { "id": 9,  "factura": { "numero": "F-109", "proveedor_id": "P002", "orden_compra": null,      "monto": 300,  "moneda": "USD" }, "esperado": "revision_humana", "regla": "no PO" },
+  { "id": 10, "factura": { "numero": "F-110", "proveedor_id": "P002", "orden_compra": "OC-1001", "monto": 1200, "moneda": "USD" }, "esperado": "rechazar",        "regla": "PO from other supplier" },
+  { "id": 11, "factura": { "numero": "F-111", "proveedor_id": "P004", "orden_compra": "OC-1007", "monto": 700,  "moneda": "USD" }, "esperado": "rechazar",        "regla": "closed PO" },
+  { "id": 12, "factura": { "numero": "F-112", "proveedor_id": "P006", "orden_compra": "OC-1011", "monto": 400,  "moneda": "USD" }, "esperado": "rechazar",        "regla": "inactive supplier" },
+  { "id": 13, "factura": { "numero": "F-113", "proveedor_id": "P003", "orden_compra": "OC-1008", "monto": 7500, "moneda": "USD" }, "esperado": "revision_humana", "regla": "high amount guardrail" },
+  { "id": 14, "factura": { "numero": "F-114", "proveedor_id": "P002", "orden_compra": "OC-1009", "monto": 1005, "moneda": "USD" }, "esperado": "aprobar",         "regla": "within 1% tolerance" },
+  { "id": 15, "factura": { "numero": "F-115", "proveedor_id": "P005", "orden_compra": "OC-1010", "monto": 900,  "moneda": "CRC" }, "esperado": "rechazar",        "regla": "currency mismatch" }
+]
