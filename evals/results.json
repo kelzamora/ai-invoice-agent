@@ -1,0 +1,295 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "date": "2026-11-29T00:36:05.254Z",
+    "accuracy": 100,
+    "correct": 15,
+    "total": 15,
+    "avg_latency_ms": 12795,
+    "avg_input_tokens": 1957,
+    "avg_output_tokens": 147,
+    "avg_cost_usd": 0,
+    "total_cost_usd": 0
+  },
+  "rows": [
+    {
+      "id": 1,
+      "regla": "valid",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2201,
+      "output_tokens": 172,
+      "cost_usd": 0,
+      "latency_ms": 25310,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 2,
+      "regla": "valid",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2192,
+      "output_tokens": 163,
+      "cost_usd": 0,
+      "latency_ms": 24412,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 3,
+      "regla": "valid",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2199,
+      "output_tokens": 166,
+      "cost_usd": 0,
+      "latency_ms": 19088,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 4,
+      "regla": "valid",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2192,
+      "output_tokens": 163,
+      "cost_usd": 0,
+      "latency_ms": 25797,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "verificar_duplicado",
+        "buscar_orden_compra",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 5,
+      "regla": "valid",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2199,
+      "output_tokens": 159,
+      "cost_usd": 0,
+      "latency_ms": 18458,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 6,
+      "regla": "amount mismatch",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2205,
+      "output_tokens": 161,
+      "cost_usd": 0,
+      "latency_ms": 27691,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 7,
+      "regla": "unknown supplier",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 1317,
+      "output_tokens": 122,
+      "cost_usd": 0,
+      "latency_ms": 12184,
+      "steps": 2,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado"
+      ]
+    },
+    {
+      "id": 8,
+      "regla": "duplicate",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2201,
+      "output_tokens": 162,
+      "cost_usd": 0,
+      "latency_ms": 15866,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 9,
+      "regla": "no PO",
+      "esperado": "revision_humana",
+      "obtenido": "revision_humana",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 1184,
+      "output_tokens": 46,
+      "cost_usd": 0,
+      "latency_ms": 11233,
+      "steps": 2,
+      "tools_used": [
+        "buscar_proveedor"
+      ]
+    },
+    {
+      "id": 10,
+      "regla": "PO from other supplier",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2199,
+      "output_tokens": 168,
+      "cost_usd": 0,
+      "latency_ms": 2220,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 11,
+      "regla": "closed PO",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 1336,
+      "output_tokens": 107,
+      "cost_usd": 0,
+      "latency_ms": 1499,
+      "steps": 2,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado"
+      ]
+    },
+    {
+      "id": 12,
+      "regla": "inactive supplier",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 1336,
+      "output_tokens": 113,
+      "cost_usd": 0,
+      "latency_ms": 1846,
+      "steps": 2,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado"
+      ]
+    },
+    {
+      "id": 13,
+      "regla": "high amount guardrail",
+      "esperado": "revision_humana",
+      "obtenido": "revision_humana",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2199,
+      "output_tokens": 178,
+      "cost_usd": 0,
+      "latency_ms": 2019,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 14,
+      "regla": "within 1% tolerance",
+      "esperado": "aprobar",
+      "obtenido": "aprobar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2201,
+      "output_tokens": 166,
+      "cost_usd": 0,
+      "latency_ms": 2110,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    },
+    {
+      "id": 15,
+      "regla": "currency mismatch",
+      "esperado": "rechazar",
+      "obtenido": "rechazar",
+      "ok": true,
+      "guardrail": null,
+      "input_tokens": 2192,
+      "output_tokens": 165,
+      "cost_usd": 0,
+      "latency_ms": 2193,
+      "steps": 3,
+      "tools_used": [
+        "buscar_proveedor",
+        "buscar_orden_compra",
+        "verificar_duplicado",
+        "comparar_montos"
+      ]
+    }
+  ]
+}
