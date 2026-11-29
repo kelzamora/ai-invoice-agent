@@ -38,7 +38,7 @@ missing PO, wrong supplier, closed PO, inactive supplier, high amount, tolerance
 | Model | gemini-3.5-flash-lite |
 | Accuracy | **15/15 (100%)** |
 | Avg tokens per invoice | ~1,960 in / ~150 out |
-| Avg cost per invoice (paid-tier pricing) | $X |
+| Avg cost per invoice (paid-tier pricing) | $0.0009751799999999998 |
 | Latency | ~2 s per invoice without retries |
 
 Evals run automatically in GitHub Actions on every push and fail below 80% accuracy.
