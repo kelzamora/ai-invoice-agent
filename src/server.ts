@@ -30,11 +30,37 @@ const listReviews = db.prepare(
 const listPendingReviews = db.prepare(
   "SELECT * FROM revisiones WHERE estado = 'pendiente' ORDER BY created_at DESC, id DESC",
 );
+const findPendingReview = db.prepare(`
+  SELECT 1 FROM revisiones
+  WHERE numero = ? AND proveedor_id = ? AND estado = 'pendiente'
+  LIMIT 1
+`);
+const markProcessed = db.prepare(`
+  INSERT INTO facturas_procesadas (numero, proveedor_id)
+  SELECT numero, proveedor_id FROM revisiones WHERE id = ?
+  ON CONFLICT (numero, proveedor_id) DO NOTHING
+`);
 const setHumanDecision = db.prepare(`
   UPDATE revisiones SET decision_humana = ?, estado = 'final'
   WHERE id = ?
   RETURNING *
 `);
+
+function inTransaction<T>(write: () => T): T {
+  db.exec("BEGIN IMMEDIATE");
+  try {
+    const result = write();
+    db.exec("COMMIT");
+    return result;
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+const pendingReviewError = {
+  error: "An invoice with this number and supplier ID is already pending human review.",
+};
 
 const app = express();
 app.use(cors());
@@ -48,13 +74,29 @@ app.post("/api/invoices", async (req, res) => {
   }
 
   const factura = parsed.data;
+  if (findPendingReview.get(factura.numero, factura.proveedor_id)) {
+    res.status(409).json(pendingReviewError);
+    return;
+  }
+
   const review = await reviewInvoice(factura);
   const estado = review.decision === "revision_humana" ? "pendiente" : "final";
-  const row = insertReview.get(
-    factura.numero, factura.proveedor_id, factura.orden_compra, factura.monto,
-    factura.moneda, review.decision, review.decision_modelo, review.motivo,
-    review.confianza, review.guardrail, JSON.stringify(review.metrics), estado,
-  );
+  const row = inTransaction(() => {
+    // A concurrent submission may have created a pending review while the agent ran.
+    if (findPendingReview.get(factura.numero, factura.proveedor_id)) return null;
+
+    const saved = insertReview.get(
+      factura.numero, factura.proveedor_id, factura.orden_compra, factura.monto,
+      factura.moneda, review.decision, review.decision_modelo, review.motivo,
+      review.confianza, review.guardrail, JSON.stringify(review.metrics), estado,
+    )!;
+    if (review.decision === "aprobar") markProcessed.run(saved.id!);
+    return saved;
+  });
+  if (row === null) {
+    res.status(409).json(pendingReviewError);
+    return;
+  }
   res.status(201).json(row);
 });
 
@@ -78,7 +120,12 @@ app.post("/api/invoices/:id/decision", (req, res) => {
     return;
   }
 
-  const row = setHumanDecision.get(parsed.data.decision, id);
+  const decision = parsed.data.decision;
+  const row = inTransaction(() => {
+    const updated = setHumanDecision.get(decision, id);
+    if (updated && decision === "aprobar") markProcessed.run(id);
+    return updated;
+  });
   if (!row) {
     res.status(404).json({ error: "Invoice review not found" });
     return;

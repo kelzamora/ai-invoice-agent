@@ -56,6 +56,7 @@ npm run eval           # run all eval cases
 - [ADR 001: Provider-agnostic LLM layer](docs/adr/001-provider-agnostic-llm-layer.md)
 - [ADR 002: Deterministic checks vs. LLM decisions](docs/adr/002-deterministic-checks-vs-llm.md)
 - Uses Node's built-in `node:sqlite` to avoid native dependencies.
+- Approved invoices (by the agent or a human reviewer) are recorded as processed, so resubmissions are rejected as duplicates. Pending invoices can't be resubmitted (409). Found during manual testing of the web UI.
 
 ## Limitations
 - 15 synthetic cases is a small test set; 100% here doesn't guarantee production accuracy.
