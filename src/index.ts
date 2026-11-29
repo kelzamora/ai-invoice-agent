@@ -1,28 +1,12 @@
 import "dotenv/config";
-import { getProvider, type ChatMessage, type ToolDef } from "./llm/index.js";
+import { readFileSync } from "node:fs";
+import { reviewInvoice } from "./agent.js";
 
-const llm = getProvider();
+const cases = JSON.parse(readFileSync("evals/cases.json", "utf8"));
+const id = Number(process.argv[2] ?? 1);
+const c = cases.find((x: { id: number }) => x.id === id);
+if (!c) throw new Error(`Case ${id} not found`);
 
-const tools: ToolDef[] = [{
-  name: "sumar",
-  description: "Suma dos números",
-  parameters: {
-    type: "object",
-    properties: { a: { type: "number" }, b: { type: "number" } },
-    required: ["a", "b"],
-  },
-}];
-
-const history: ChatMessage[] = [{ role: "user", text: "¿Cuánto es 17 + 25? Usa la herramienta." }];
-
-const r1 = await llm.chat("Eres un asistente.", history, tools);
-console.log("Tool calls:", r1.toolCalls);
-
-history.push({ role: "assistant", toolCalls: r1.toolCalls, raw: r1.raw });
-for (const c of r1.toolCalls) {
-  history.push({ role: "tool", name: c.name, result: (c.args.a as number) + (c.args.b as number) });
-}
-
-const r2 = await llm.chat("Eres un asistente.", history, tools);
-console.log("Respuesta:", r2.text);
-console.log("Tokens:", r1.usage, r2.usage);
+const result = await reviewInvoice(c.factura);
+console.log(JSON.stringify(result, null, 2));
+console.log(`Expected: ${c.esperado} | Got: ${result.decision} | ${c.esperado === result.decision ? "OK" : "FAIL"}`);

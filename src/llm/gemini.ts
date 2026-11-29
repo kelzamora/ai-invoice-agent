@@ -11,19 +11,28 @@ export function createGeminiProvider(): LLMProvider {
   const ai = new GoogleGenAI({ apiKey: requireEnv("GEMINI_API_KEY") });
   const model = requireEnv("GEMINI_MODEL");
 
-  const toContents = (history: ChatMessage[]): Content[] =>
-    history.map((m): Content => {
-      if (m.role === "user") return { role: "user", parts: [{ text: m.text }] };
-      if (m.role === "assistant")
-        return (m.raw as Content | undefined) ?? {
-          role: "model",
-          parts: m.toolCalls.map((c) => ({ functionCall: { name: c.name, args: c.args } })),
+    const toContents = (history: ChatMessage[]): Content[] => {
+        const out: Content[] = [];
+        for (const m of history) {
+            if (m.role === "user") {
+            out.push({ role: "user", parts: [{ text: m.text }] });
+            } else if (m.role === "assistant") {
+            out.push((m.raw as Content | undefined) ?? {
+                role: "model",
+                parts: m.toolCalls.map((c) => ({ functionCall: { name: c.name, args: c.args } })),
+            });
+            } else {
+            const part = { functionResponse: { name: m.name, response: { result: m.result } } };
+            const last = out[out.length - 1];
+            if (last?.role === "user" && last.parts?.some((p) => p.functionResponse)) {
+                last.parts.push(part);
+            } else {
+                out.push({ role: "user", parts: [part] });
+            }
+            }
+        }
+        return out;
         };
-      return {
-        role: "user",
-        parts: [{ functionResponse: { name: m.name, response: { result: m.result } } }],
-      };
-    });
 
   return {
     name: `gemini:${model}`,
