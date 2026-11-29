@@ -22,6 +22,23 @@ db.exec(`
     proveedor_id TEXT NOT NULL,
     PRIMARY KEY (numero, proveedor_id)
   );
+  CREATE TABLE IF NOT EXISTS revisiones (
+    id INTEGER PRIMARY KEY,
+    numero TEXT NOT NULL,
+    proveedor_id TEXT NOT NULL,
+    orden_compra TEXT,
+    monto REAL NOT NULL,
+    moneda TEXT NOT NULL,
+    decision TEXT NOT NULL,
+    decision_modelo TEXT,
+    motivo TEXT NOT NULL,
+    confianza REAL,
+    guardrail TEXT,
+    metrics TEXT NOT NULL,
+    estado TEXT NOT NULL CHECK (estado IN ('final', 'pendiente')),
+    decision_humana TEXT CHECK (decision_humana IN ('aprobar', 'rechazar')),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
 `);
 
 const proveedores = [
